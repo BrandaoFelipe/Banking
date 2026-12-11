@@ -39,8 +39,9 @@ public class Client {
 
 	private String phone;
 
-	@Column(nullable = false, updatable = false)
-	private LocalDateTime createdAt;
+	@Builder.Default
+	@Column(nullable = false, updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+	private LocalDateTime createdAt = LocalDateTime.now();
 
 	@PrePersist
 	protected void onCreate() {

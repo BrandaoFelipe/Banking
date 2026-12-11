@@ -1,0 +1,1 @@
+INSERT INTO clients (name, document, email, phone, created_at) VALUES ('Chapolin Colorado', '123.123.123-90', 'chapolin.colorado@email.com', '+1 14 555-245-555', CURRENT_TIMESTAMP);
