@@ -4,8 +4,8 @@ import com.brandao.banking.Dtos.ClientRequestDto;
 import com.brandao.banking.Dtos.ClientResponseDto;
 import com.brandao.banking.entities.Client;
 import com.brandao.banking.repositories.ClientRepository;
+import com.brandao.banking.services.exceptions.ResourceAlreadyExistsException;
 import jakarta.persistence.EntityNotFoundException;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,6 +29,13 @@ public class ClientService {
 
     public ClientResponseDto createNewClient(ClientRequestDto request) {
 
+        if (repository.existsByDocument(request.getDocument())) {
+            throw new ResourceAlreadyExistsException("Client already registered with document: " + request.getDocument());
+        }
+        if (repository.existsByEmail(request.getEmail())) {
+            throw new ResourceAlreadyExistsException("Client already registered with email: " + request.getEmail());
+        }
+
         Client client = requestToEntity(request);
         repository.save(client);
 
@@ -39,8 +46,12 @@ public class ClientService {
     @Transactional
     private Client requestToEntity(ClientRequestDto request) {
 
+        //takes off the formatting of the phone
+        String phone = (request.getPhone() != null) ?
+                request.getPhone().replaceAll("[^\\d+]", "") : null;
+
         return new Client(null, request.getName(), request.getDocument(),
-                request.getEmail(), request.getEmail(), null);
+                request.getEmail(), phone, null);
     }
 
 }

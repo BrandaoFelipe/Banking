@@ -2,6 +2,7 @@ package com.brandao.banking.controllers;
 
 import java.net.URI;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,7 +33,7 @@ public class ClientController {
     }
 
     @PostMapping
-    public ResponseEntity<ClientResponseDto> insertNewClient(@RequestBody ClientRequestDto request){
+    public ResponseEntity<ClientResponseDto> insertNewClient(@RequestBody @Valid ClientRequestDto request){
 
         ClientResponseDto response = service.createNewClient(request);
 
