@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ClientRepository extends JpaRepository<Client, Long> {
 
-    Boolean existsByEmail(String email);
-    Boolean existsByDocument(String document);
+    boolean existsByEmail(String email);
+    boolean existsByDocument(String document);
 }

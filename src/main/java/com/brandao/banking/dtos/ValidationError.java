@@ -1,4 +1,4 @@
-package com.brandao.banking.Dtos;
+package com.brandao.banking.dtos;
 
 import java.time.Instant;
 import java.util.ArrayList;

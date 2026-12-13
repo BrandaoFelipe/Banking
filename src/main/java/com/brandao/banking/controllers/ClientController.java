@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.brandao.banking.Dtos.ClientRequestDto;
-import com.brandao.banking.Dtos.ClientResponseDto;
+import com.brandao.banking.dtos.ClientRequestDto;
+import com.brandao.banking.dtos.ClientResponseDto;
 import com.brandao.banking.services.ClientService;
 
 @RestController
@@ -40,7 +40,7 @@ public class ClientController {
                 URI uri = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(response.getId())
+                    .buildAndExpand(response.id())
                     .toUri();
 
         return ResponseEntity.created(uri).body(response);

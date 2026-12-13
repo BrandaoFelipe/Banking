@@ -1,13 +1,14 @@
 package com.brandao.banking.services;
 
-import com.brandao.banking.Dtos.ClientRequestDto;
-import com.brandao.banking.Dtos.ClientResponseDto;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.brandao.banking.dtos.ClientRequestDto;
+import com.brandao.banking.dtos.ClientResponseDto;
 import com.brandao.banking.entities.Client;
 import com.brandao.banking.repositories.ClientRepository;
 import com.brandao.banking.services.exceptions.ResourceAlreadyExistsException;
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.brandao.banking.services.exceptions.ResourceNotFoundException;
 
 @Service
 public class ClientService {
@@ -22,36 +23,35 @@ public class ClientService {
     public ClientResponseDto findById(Long id) {
 
         Client entity = repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Entity not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Entity not found"));
 
-        return new ClientResponseDto(entity);
-    }
-
-    public ClientResponseDto createNewClient(ClientRequestDto request) {
-
-        if (repository.existsByDocument(request.getDocument())) {
-            throw new ResourceAlreadyExistsException("Client already registered with document: " + request.getDocument());
-        }
-        if (repository.existsByEmail(request.getEmail())) {
-            throw new ResourceAlreadyExistsException("Client already registered with email: " + request.getEmail());
-        }
-
-        Client client = requestToEntity(request);
-        repository.save(client);
-
-        return new ClientResponseDto(client);
-
+        return ClientResponseDto.from(entity);
     }
 
     @Transactional
+    public ClientResponseDto createNewClient(ClientRequestDto request) {
+
+        if (repository.existsByDocument(request.document())) {
+            throw new ResourceAlreadyExistsException("Client already registered with document: " + request.document());
+        }
+        if (repository.existsByEmail(request.email())) {
+            throw new ResourceAlreadyExistsException("Client already registered with email: " + request.email());
+        }
+
+        Client entity = requestToEntity(request);
+        Client savedEntity = repository.save(entity);
+
+        return ClientResponseDto.from(savedEntity);
+
+    }
+
     private Client requestToEntity(ClientRequestDto request) {
 
-        //takes off the formatting of the phone
-        String phone = (request.getPhone() != null) ?
-                request.getPhone().replaceAll("[^\\d+]", "") : null;
+        // takes off the formatting of the phone
+        String phone = (request.phone() != null) ? request.phone().replaceAll("[^\\d+]", "") : null;
 
-        return new Client(null, request.getName(), request.getDocument(),
-                request.getEmail(), phone, null);
+        return new Client(null, request.name(), request.document(),
+                request.email(), phone, null);
     }
 
 }
