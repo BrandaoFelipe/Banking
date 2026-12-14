@@ -5,8 +5,8 @@ import com.brandao.banking.entities.Client;
 public record ClientResponseDto(
         Long id,
         String name,
-        String email,
         String document,
+        String email,
         String phone
 
 )
@@ -17,8 +17,8 @@ public record ClientResponseDto(
         return new ClientResponseDto(
                 entity.getId(),
                 entity.getName(),
-                entity.getEmail(),
                 entity.getDocument(),
+                entity.getEmail(),
                 entity.getPhone());
     }
 
