@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 public record ClientRequestDto(
 
         @NotBlank(message = "Name is required") 
-        @Size(min = 3, max = 80, message = "name must have at least 7 caracters and max of 80") 
+        @Size(min = 3, max = 80, message = "Name must be between 3 and 80 characters") 
         String name,
 
         @NotBlank(message = "CPF is required") 
@@ -31,11 +31,11 @@ public record ClientRequestDto(
     {
         public ClientRequestDto {
         email = (email != null) ? email.trim().toLowerCase() : null;
-        name = (name != null) ? name.trim().toLowerCase() : null;
+        name = (name != null) ? name.trim() : null;
         }
         
         @Override
         public String toString() {
-        return "ClientRequestDto[name=" + name + ", email=" + email + ", document=***, phone=***]";
+        return "ClientRequestDto[name=" + name + ", email=***, document=***, phone=***]";
         }
     }

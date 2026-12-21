@@ -23,7 +23,7 @@ public class ClientService {
     public ClientResponseDto findById(Long id) {
 
         Client entity = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Entity not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Client with id: " + id + " not found"));
 
         return ClientResponseDto.from(entity);
     }
@@ -32,10 +32,10 @@ public class ClientService {
     public ClientResponseDto createNewClient(ClientRequestDto request) {
 
         if (repository.existsByDocument(request.document())) {
-            throw new ResourceAlreadyExistsException("Client already registered with document: " + request.document());
+            throw new ResourceAlreadyExistsException("Unable to complete registration with the provided details");
         }
         if (repository.existsByEmail(request.email())) {
-            throw new ResourceAlreadyExistsException("Client already registered with email: " + request.email());
+            throw new ResourceAlreadyExistsException("Unable to complete registration with the provided details");
         }
 
         Client entity = requestToEntity(request);

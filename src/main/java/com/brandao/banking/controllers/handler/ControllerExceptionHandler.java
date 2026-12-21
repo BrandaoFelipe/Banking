@@ -56,16 +56,15 @@ public class ControllerExceptionHandler {
     public ResponseEntity<CustomError> dataIntegrityViolation(DataIntegrityViolationException e,
             HttpServletRequest request) {
         HttpStatus status = HttpStatus.CONFLICT;
-        CustomError err = new CustomError(Instant.now(), status.value(),
-                "Client with the provided document or email already exists", request.getRequestURI());
+        CustomError err = new CustomError(Instant.now(), status.value(), "Database integrity violation" , request.getRequestURI());
         return ResponseEntity.status(status).body(err);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<CustomError> methodArgumentNotValid(HttpMessageNotReadableException e,
+    public ResponseEntity<CustomError> httpMessageNotReadable(HttpMessageNotReadableException e,
             HttpServletRequest request) {
         HttpStatus status = HttpStatus.BAD_REQUEST;
-        CustomError err = new CustomError(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
+        CustomError err = new CustomError(Instant.now(), status.value(), "Malformed JSON request or invalid field format", request.getRequestURI());
         return ResponseEntity.status(status).body(err);
     }
 

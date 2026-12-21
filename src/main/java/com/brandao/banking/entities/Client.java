@@ -37,11 +37,11 @@ public class Client {
 	@Column(nullable = false, unique = true)
 	private String email;
 
+	@Column(nullable = false)
 	private String phone;
 
-	@Builder.Default
-	@Column(nullable = false, updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-	private LocalDateTime createdAt = LocalDateTime.now();
+	@Column(nullable = false, updatable = false)
+	private LocalDateTime createdAt;
 
 	@PrePersist
 	protected void onCreate() {

@@ -24,6 +24,6 @@ public record ClientResponseDto(
 
     @Override
     public String toString() {
-        return "ClientResponseDto[name=" + name + ", email=" + email + ", document=***, phone=***]";
+        return "ClientResponseDto[name=" + name + ", email=***, document=***, phone=***]";
     }
 }

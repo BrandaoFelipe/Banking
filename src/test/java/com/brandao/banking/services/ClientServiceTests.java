@@ -1,5 +1,6 @@
 package com.brandao.banking.services;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 
 import java.util.Optional;
@@ -8,7 +9,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentMatchers;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
@@ -80,17 +81,55 @@ public class ClientServiceTests {
 
         Mockito.when(repository.existsByDocument(requestDto.document())).thenReturn(false);
         Mockito.when(repository.existsByEmail(requestDto.email())).thenReturn(false);
-        Mockito.when(repository.save(ArgumentMatchers.any())).thenReturn(client);
+        Mockito.when(repository.save(any(Client.class))).thenReturn(client);
 
         ClientResponseDto response = service.createNewClient(requestDto);
 
         Assertions.assertNotNull(response);
         Assertions.assertEquals(expectedDto, response);
 
+        ArgumentCaptor<Client> clientCaptor = ArgumentCaptor.forClass(Client.class);
+
         Mockito.verify(repository, times(1)).existsByDocument(requestDto.document());
         Mockito.verify(repository, times(1)).existsByEmail(requestDto.email());
-        Mockito.verify(repository, times(1)).save(ArgumentMatchers.any());
+        Mockito.verify(repository, times(1)).save(clientCaptor.capture());
         Mockito.verifyNoMoreInteractions(repository);
+
+        Client savedClient = clientCaptor.getValue();
+        Assertions.assertEquals(requestDto.name(), savedClient.getName());
+        Assertions.assertEquals(requestDto.document(), savedClient.getDocument());
+        Assertions.assertEquals(requestDto.email(), savedClient.getEmail());
+        Assertions.assertEquals(requestDto.phone(), savedClient.getPhone());
+
+    }
+
+    @Test
+    public void createNewClientShouldCreateClientEvenWhenEmailAndPhoneNumberAreNotNormalized() {
+
+        Mockito.when(repository.existsByDocument(requestDto.document())).thenReturn(false);
+        Mockito.when(repository.existsByEmail(requestDto.email())).thenReturn(false);
+        Mockito.when(repository.save(any(Client.class))).thenReturn(client);
+
+        ClientRequestDto unnormalizedRequest = new ClientRequestDto(requestDto.name(),
+                requestDto.document(), "   AlBeRtInA@eMaIl.Com  ", " +5511998745522     ");
+
+        ClientResponseDto response = service.createNewClient(unnormalizedRequest);
+
+        Assertions.assertNotNull(response);
+        Assertions.assertEquals(expectedDto, response);
+
+        ArgumentCaptor<Client> clientCaptor = ArgumentCaptor.forClass(Client.class);
+
+        Mockito.verify(repository, times(1)).existsByDocument(requestDto.document());
+        Mockito.verify(repository, times(1)).existsByEmail(requestDto.email());
+        Mockito.verify(repository, times(1)).save(clientCaptor.capture());
+        Mockito.verifyNoMoreInteractions(repository);
+
+        Client savedClient = clientCaptor.getValue();
+        Assertions.assertEquals(expectedDto.name(), savedClient.getName());
+        Assertions.assertEquals(expectedDto.document(), savedClient.getDocument());
+        Assertions.assertEquals(expectedDto.email(), savedClient.getEmail());
+        Assertions.assertEquals(expectedDto.phone(), savedClient.getPhone());
 
     }
 
