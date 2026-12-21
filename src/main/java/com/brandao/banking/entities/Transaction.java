@@ -1,4 +1,4 @@
-package com.brandao.banking.entity;
+package com.brandao.banking.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
