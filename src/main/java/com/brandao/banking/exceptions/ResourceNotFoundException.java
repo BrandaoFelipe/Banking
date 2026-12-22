@@ -1,4 +1,4 @@
-package com.brandao.banking.services.exceptions;
+package com.brandao.banking.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException{
     public ResourceNotFoundException(String message){

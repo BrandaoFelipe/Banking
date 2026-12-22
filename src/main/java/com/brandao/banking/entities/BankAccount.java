@@ -1,5 +1,10 @@
 package com.brandao.banking.entities;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import com.brandao.banking.exceptions.InsufficientFundsException;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -10,22 +15,17 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import jakarta.persistence.Version;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bank_accounts")
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class BankAccount {
 
 	@Id
@@ -38,7 +38,7 @@ public class BankAccount {
 	@Column(nullable = false)
 	private String agency;
 
-	@Builder.Default
+	@Setter(AccessLevel.NONE)
 	@Column(nullable = false, precision = 19, scale = 2)
 	private BigDecimal balance = BigDecimal.ZERO;
 
@@ -49,6 +49,11 @@ public class BankAccount {
 	@Column(nullable = false, updatable = false)
 	private LocalDateTime createdAt;
 
+	@Setter(AccessLevel.NONE)
+	@Version
+	@Column(nullable = false)
+	private Long version;
+
 	@PrePersist
 	protected void onCreate() {
 		if (balance == null) {
@@ -57,5 +62,29 @@ public class BankAccount {
 		if (createdAt == null) {
 			createdAt = LocalDateTime.now();
 		}
+	}
+
+	public BankAccount(Long id, String accountNumber, String agency, Client client) {
+		this.id = id;
+		this.accountNumber = accountNumber;
+		this.agency = agency;
+		this.client = client;
+	}
+
+	public void credit(BigDecimal amount) {
+		if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+			throw new IllegalArgumentException("Amount must be positive");
+		}
+		this.balance = this.balance.add(amount);
+	}
+
+	public void debit(BigDecimal amount) {
+		if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+			throw new IllegalArgumentException("Amount must be positive");
+		}
+		if (this.balance.compareTo(amount) < 0) {
+			throw new InsufficientFundsException("Not enough balance");
+		}
+		this.balance = this.balance.subtract(amount);
 	}
 }
