@@ -18,10 +18,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.brandao.banking.dtos.ClientRequestDto;
 import com.brandao.banking.dtos.ClientResponseDto;
 import com.brandao.banking.entities.Client;
+import com.brandao.banking.exceptions.ResourceAlreadyExistsException;
+import com.brandao.banking.exceptions.ResourceNotFoundException;
 import com.brandao.banking.factory.Factory;
 import com.brandao.banking.repositories.ClientRepository;
-import com.brandao.banking.services.exceptions.ResourceAlreadyExistsException;
-import com.brandao.banking.services.exceptions.ResourceNotFoundException;
 
 @ExtendWith(MockitoExtension.class)
 public class ClientServiceTests {

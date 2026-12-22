@@ -14,8 +14,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
 import com.brandao.banking.dtos.CustomError;
 import com.brandao.banking.dtos.ValidationError;
-import com.brandao.banking.services.exceptions.ResourceAlreadyExistsException;
-import com.brandao.banking.services.exceptions.ResourceNotFoundException;
+import com.brandao.banking.exceptions.ResourceAlreadyExistsException;
+import com.brandao.banking.exceptions.ResourceNotFoundException;
 
 import jakarta.servlet.http.HttpServletRequest;
 
